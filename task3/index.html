@@ -48,17 +48,14 @@
         <h1>Список сотрудников</h1>
         <div class="employee-list">
 <%
-    // XQuery запрос для получения всех сотрудников из таблицы collaborators
     var collaborators = XQuery("
         for $collab in collaborators
         order by $collab/fullname
         return $collab
     ");
     
-    // Переменная для подсчета количества сотрудников
     var count = 0;
     
-    // Перебираем всех сотрудников и выводим их ФИО
     for (collab in collaborators) {
         count++;
 %>
