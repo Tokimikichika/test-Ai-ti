@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список сотрудников - WebSoft HCM</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .employee-list {
+            margin-top: 20px;
+        }
+        .employee {
+            padding: 10px;
+            margin: 5px 0;
+            background-color: #f8f9fa;
+            border-left: 4px solid #007bff;
+            border-radius: 4px;
+        }
+        .employee:hover {
+            background-color: #e9ecef;
+        }
+        .count {
+            color: #666;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Список сотрудников</h1>
+        <div class="employee-list">
+<%
+    // XQuery запрос для получения всех сотрудников из таблицы collaborators
+    var collaborators = XQuery("
+        for $collab in collaborators
+        order by $collab/fullname
+        return $collab
+    ");
+    
+    // Переменная для подсчета количества сотрудников
+    var count = 0;
+    
+    // Перебираем всех сотрудников и выводим их ФИО
+    for (collab in collaborators) {
+        count++;
+%>
+            <div class="employee">
+                <%= collab.fullname %>
+            </div>
+<%
+    }
+%>
+        </div>
+        <div class="count">
+            <strong>Всего сотрудников:</strong> <%= count %>
+        </div>
+    </div>
+</body>
+</html>
+
